@@ -516,3 +516,103 @@ video{
   font-size:17px;
   cursor:pointer;
 }
+/* =====================
+   Result Screen
+===================== */
+
+.result-panel{
+  position:absolute;
+  inset:0;
+
+  display:none;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+
+  background:rgba(0,0,0,0.9);
+
+  z-index:60;
+}
+
+/* Common Box */
+.result-box{
+  width:380px;
+  min-height:320px;
+
+  background:#111;
+  border-radius:15px;
+
+  padding:25px;
+
+  box-shadow:0 0 25px rgba(0,255,255,0.3);
+
+  text-align:center;
+  color:white;
+}
+
+/* Left */
+.left-box h2{
+  color:#00ffff;
+  margin-bottom:15px;
+}
+
+.left-box p{
+  margin-bottom:25px;
+  font-size:18px;
+}
+
+/* Right */
+.right-box h2{
+  color:#00ffff;
+  margin-bottom:15px;
+}
+
+#answerList{
+  max-height:250px;
+  overflow-y:auto;
+  text-align:left;
+}
+
+#answerList div{
+  padding:8px 0;
+  border-bottom:1px solid #333;
+  font-size:15px;
+}
+
+/* Buttons */
+
+.result-btn{
+  display:block;
+  width:100%;
+
+  margin:10px 0;
+  padding:12px;
+
+  border:none;
+  border-radius:25px;
+
+  font-size:16px;
+  font-weight:bold;
+
+  cursor:pointer;
+}
+
+/* Green Success */
+.btn-success{
+  background:#00ff66;
+  color:black;
+}
+
+/* Red Restricted */
+.btn-danger{
+  background:#ff3333;
+  color:white;
+  opacity:0.7;
+  cursor:not-allowed;
+}
+
+/* Retry */
+.btn-retry{
+  background:gold;
+  color:black;
+}

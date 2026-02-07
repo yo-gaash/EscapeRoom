@@ -389,6 +389,7 @@ const solveBtn = document.getElementById("solveBtn");
 
 
 let currentQuestion = 0;
+let userAnswers = [];
 
 
 /* Load Question */
@@ -431,7 +432,9 @@ function loadQuestion(){
 
 function selectOption(selected){
 
-  // Disable all options after one click
+  // Save answer
+  userAnswers[currentQuestion] = selected;
+
   document
     .querySelectorAll(".option-btn")
     .forEach(btn => {
@@ -440,6 +443,7 @@ function selectOption(selected){
     });
 
 }
+
 /* Next */
 
 nextBtn.addEventListener("click", ()=>{
@@ -452,11 +456,106 @@ nextBtn.addEventListener("click", ()=>{
 
 /* Solve */
 
+/* =============================
+   SOLVE CASE RESULT
+============================= */
+
+const resultPanel = document.getElementById("resultPanel");
+const caseStatus = document.getElementById("caseStatus");
+const scoreText = document.getElementById("scoreText");
+const answerList = document.getElementById("answerList");
+const resultButtons = document.getElementById("resultButtons");
+
+
 solveBtn.addEventListener("click", ()=>{
 
-  alert("🎉 Mission Completed!");
-  // You can redirect here later
+  let score = 0;
+
+  // Count correct answers
+  questions.forEach((q,i)=>{
+
+    if(userAnswers[i] === q.answer){
+      score++;
+    }
+
+  });
+
+  // Hide quiz
+  quizBox.style.display = "none";
+
+  // Show result
+  resultPanel.style.display = "flex";
+
+  // Score text
+  scoreText.innerText =
+    `You solved ${score} out of ${questions.length}`;
+
+  // Evidence list
+  answerList.innerHTML = "";
+
+  questions.forEach((q,i)=>{
+
+    const div = document.createElement("div");
+
+    div.innerText =
+      `#${i+1} : ${userAnswers[i] || "Not Answered"}`;
+
+    answerList.appendChild(div);
+
+  });
+
+  // Clear buttons
+  resultButtons.innerHTML = "";
+
+
+  /* ======================
+     CASE STATUS
+  ===================== */
+
+  if(score === questions.length){
+
+    // All Correct
+    caseStatus.innerText = "CASE CLOSED";
+
+    const nextBtn = document.createElement("button");
+
+    nextBtn.className = "result-btn btn-success";
+    nextBtn.innerText = "ENTER NEXT CHAMBER";
+
+    nextBtn.onclick = ()=>{
+      alert("Next Chamber Coming Soon 🚀");
+    };
+
+    resultButtons.appendChild(nextBtn);
+
+  }else{
+
+    // Some Wrong
+    caseStatus.innerText = "CASE PENDING";
+
+    const retryBtn = document.createElement("button");
+
+    retryBtn.className = "result-btn btn-retry";
+    retryBtn.innerText = "RETRY LEVEL 1";
+
+    retryBtn.onclick = ()=>{
+      location.reload();
+    };
+
+
+    const restrictedBtn = document.createElement("button");
+
+    restrictedBtn.className = "result-btn btn-danger";
+    restrictedBtn.innerText = "ENTER NEXT CHAMBER (LOCKED)";
+
+
+    resultButtons.appendChild(retryBtn);
+    resultButtons.appendChild(restrictedBtn);
+
+  }
+
 });
+
 
 
 /* ============================
@@ -467,9 +566,10 @@ video.addEventListener("ended", ()=>{
 
   if(video.src.includes("DOOR_1")){
 
+    currentQuestion = 0;
+    userAnswers = []; // reset answers
+
     quizBox.style.display = "flex";
-
     loadQuestion();
-  }
-
+  } 
 });
