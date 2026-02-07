@@ -431,25 +431,15 @@ function loadQuestion(){
 
 function selectOption(selected){
 
-  const correct = questions[currentQuestion].answer;
-
+  // Disable all options after one click
   document
     .querySelectorAll(".option-btn")
     .forEach(btn => {
-
-      if(btn.innerText === correct){
-        btn.style.background = "green";
-      }
-
-      if(btn.innerText === selected && selected !== correct){
-        btn.style.background = "red";
-      }
-
       btn.disabled = true;
+      btn.style.opacity = "0.6";
     });
+
 }
-
-
 /* Next */
 
 nextBtn.addEventListener("click", ()=>{
