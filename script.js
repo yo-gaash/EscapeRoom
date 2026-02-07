@@ -24,6 +24,8 @@ const tapContinue = document.getElementById("tapContinue");
 const finalMessage = document.getElementById("finalMessage");
 const finalContinue = document.getElementById("finalContinue");
 
+const hintText = document.getElementById("hintText");
+
 
 // Stage Tracker
 // intro1 → intro2 → message → rules
@@ -355,7 +357,7 @@ const questions = [
 
 {
   q: "I am an odd number. Take away one letter, and I become even. What number am I?",
-  options: ["Nine","seven","Five","Three"],
+  options: ["Nine","Seven","Five","Three"],
   answer: "Seven"
 },
 
@@ -403,6 +405,15 @@ function loadQuestion(){
 
   questionText.innerText = q.q;
 
+  // Show hint
+  if(q.Hint){
+    hintText.innerText = "💡 Hint: " + q.Hint;
+    hintText.style.display = "block";
+  }else{
+    hintText.style.display = "none";
+  }
+
+
   optionsBox.innerHTML = "";
 
   q.options.forEach(opt => {
@@ -429,20 +440,23 @@ function loadQuestion(){
 
 
 /* Select Option */
-
 function selectOption(selected){
 
   // Save answer
   userAnswers[currentQuestion] = selected;
 
-  document
-    .querySelectorAll(".option-btn")
-    .forEach(btn => {
-      btn.disabled = true;
-      btn.style.opacity = "0.6";
-    });
+  // Disable buttons
+  document.querySelectorAll(".option-btn").forEach(btn => {
+    btn.disabled = true;
+    btn.style.opacity = "0.6";
 
+    // Highlight selected (optional)
+    if(btn.innerText === selected){
+      btn.style.border = "2px solid #00ffcc";
+    }
+  });
 }
+
 
 /* Next */
 
