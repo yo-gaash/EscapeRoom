@@ -553,8 +553,26 @@ solveBtn.addEventListener("click", ()=>{
     retryBtn.innerText = "RETRY LEVEL 1";
 
     retryBtn.onclick = ()=>{
-      location.reload();
+
+      // Reset quiz
+      currentQuestion = 0;
+      userAnswers = [];
+
+      // Hide result screen
+      resultPanel.style.display = "none";
+
+      // Show quiz again
+      quizBox.style.display = "flex";
+
+      // Reset buttons
+      nextBtn.style.display = "block";
+      solveBtn.style.display = "none";
+
+      // Load first question
+      loadQuestion();
+
     };
+
 
 
     const restrictedBtn = document.createElement("button");
