@@ -200,15 +200,23 @@ startMissionBtn.addEventListener("click", () => {
     leader,
     members,
     startTime: new Date().toLocaleString(),
-    status: "Started - Door 1"
+    endTime: "",              // ✅ ADD
+    status: "Started - Door 1",
+    retryCount: 0
   };
+
 
   // Get teams
   let teams = JSON.parse(localStorage.getItem("teams")) || [];
 
   teams.push(teamData);
 
+  // Save index of current team
+  const currentIndex = teams.length - 1;
+  localStorage.setItem("currentTeamIndex", currentIndex);
+
   localStorage.setItem("teams", JSON.stringify(teams));
+
 
   // Hide form
   teamForm.classList.remove("show");
@@ -482,6 +490,34 @@ const resultButtons = document.getElementById("resultButtons");
 
 
 solveBtn.addEventListener("click", ()=>{
+  // Save end time
+  let teams = JSON.parse(localStorage.getItem("teams")) || [];
+
+  let index = localStorage.getItem("currentTeamIndex");
+
+  if(index !== null && teams[index]){
+
+    // Save End Time
+    teams[index].endTime = new Date().toLocaleString();
+
+    // Save Score
+    teams[index].score = 0;
+
+    questions.forEach((q,i)=>{
+      if(userAnswers[i] === q.answer){
+        teams[index].score++;
+      }
+    });
+
+    // Status
+    if(teams[index].score === questions.length){
+      teams[index].status = "Completed - Door 1";
+    }else{
+      teams[index].status = "Pending - Retry";
+    }
+
+    localStorage.setItem("teams", JSON.stringify(teams));
+  }
 
   let score = 0;
 
@@ -553,7 +589,15 @@ solveBtn.addEventListener("click", ()=>{
     retryBtn.innerText = "RETRY LEVEL 1";
 
     retryBtn.onclick = ()=>{
+      
+      // Increase Retry Count
+      let teams = JSON.parse(localStorage.getItem("teams")) || [];
+      let index = localStorage.getItem("currentTeamIndex");
 
+      if(index !== null && teams[index]){
+        teams[index].retryCount++;
+        localStorage.setItem("teams", JSON.stringify(teams));
+      }
       // Reset quiz
       currentQuestion = 0;
       userAnswers = [];

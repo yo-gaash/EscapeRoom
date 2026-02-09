@@ -2,58 +2,97 @@ const tableBody = document.querySelector("#teamTable tbody");
 const exportBtn = document.getElementById("exportBtn");
 
 
-// Load teams
+/* =========================
+   LOAD & RANK TEAMS
+========================= */
+
 function loadTeams(){
 
-  const teams = JSON.parse(localStorage.getItem("teams")) || [];
+  let teams = JSON.parse(localStorage.getItem("teams")) || [];
+
+  // Rank by: Completed first, then least retries, then fastest time
+  teams.sort((a,b)=>{
+
+    // Completed first
+    if(a.status === "Completed" && b.status !== "Completed") return -1;
+    if(a.status !== "Completed" && b.status === "Completed") return 1;
+
+    // Fewer retries better
+    if(a.retryCount !== b.retryCount){
+      return a.retryCount - b.retryCount;
+    }
+
+    // Faster time better
+    if(a.endTime && b.endTime){
+
+      let t1 = new Date(a.endTime) - new Date(a.startTime);
+      let t2 = new Date(b.endTime) - new Date(b.startTime);
+
+      return t1 - t2;
+    }
+
+    return 0;
+  });
+
 
   tableBody.innerHTML = "";
 
-  teams.forEach((team, index) => {
 
-    const row = document.createElement("tr");
+  teams.forEach((team, i) => {
 
-    row.innerHTML = `
-      <td>${index + 1}</td>
-      <td>${team.teamName}</td>
-      <td>${team.leader}</td>
-      <td>${team.members}</td>
-      <td>${team.startTime}</td>
-      <td>${team.status}</td>
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${team.teamName || "-"}</td>
+      <td>${team.leader || "-"}</td>
+      <td>${team.members || "-"}</td>
+      <td>${team.startTime || "-"}</td>
+      <td>${team.endTime || "-"}</td>
+      <td>${team.status || "-"}</td>
+      <td>${team.retryCount || 0}</td>
     `;
 
-    tableBody.appendChild(row);
+    tableBody.appendChild(tr);
 
   });
+
 
 }
 
 
-// Export to Excel (CSV)
-exportBtn.addEventListener("click", () => {
+/* =========================
+   EXPORT TO EXCEL
+========================= */
 
-  const teams = JSON.parse(localStorage.getItem("teams")) || [];
+exportBtn.addEventListener("click", ()=>{
+
+  let teams = JSON.parse(localStorage.getItem("teams")) || [];
 
   if(teams.length === 0){
     alert("No data to export");
     return;
   }
 
-  let csv = "Team Name,Leader,Members,Start Time,Status\n";
+  let csv =
+    "Rank,Team,Leader,Members,Start Time,End Time,Status,Retries\n";
 
-  teams.forEach(team => {
 
-    csv += `"${team.teamName}","${team.leader}","${team.members}","${team.startTime}","${team.status}"\n`;
+  teams.forEach((team,index)=>{
 
+    csv +=
+      `${index+1},${team.teamName},${team.leader},${team.members},`+
+      `${team.startTime},${team.endTime || "-"},`+
+      `${team.status},${team.retryCount || 0}\n`;
   });
 
-  const blob = new Blob([csv], { type:"text/csv" });
 
+  const blob = new Blob([csv],{type:"text/csv"});
   const url = URL.createObjectURL(blob);
 
   const a = document.createElement("a");
   a.href = url;
-  a.download = "escape_room_teams.csv";
+  a.download = "escape_room_results.csv";
 
   a.click();
 
@@ -62,5 +101,5 @@ exportBtn.addEventListener("click", () => {
 });
 
 
-// Load on start
+/* Load on Start */
 loadTeams();
