@@ -1,0 +1,47 @@
+body{
+  background:#111;
+  color:white;
+  font-family:Segoe UI, Arial;
+  padding:20px;
+}
+
+h1{
+  color:gold;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+
+  background:gold;
+  color:black;
+
+  cursor:pointer;
+  margin-bottom:20px;
+
+  font-weight:bold;
+}
+
+button:hover{
+  background:#ffd700;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td{
+  border:1px solid #444;
+  padding:10px;
+  text-align:center;
+}
+
+th{
+  background:#222;
+}
+
+tr:nth-child(even){
+  background:#1a1a1a;
+}

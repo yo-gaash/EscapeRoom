@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Escape Room System</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Admin Login Popup -->
+  <div id="adminLogin" class="admin-login">
+
+    <div class="login-box">
+
+      <h2>🔒 Admin Access</h2>
+
+      <input type="password" id="adminPass" placeholder="Enter Password">
+
+      <button id="loginBtn">Login</button>
+
+      <p id="loginError"></p>
+
+    </div>
+  </div>
+
+  <div class="video-box">
+    <!-- Main Video -->
+    <video id="mainVideo" autoplay playsinline>
+      <source src="videos/INTRO_1.mp4" type="video/mp4">
+    </video>
+
+
+    <!-- Buttons -->
+    <div id="btnBox" class="btn-box">
+
+      <button id="adminBtn" class="admin-btn">
+        🛠 Admin
+      </button>
+
+      <button id="candidateBtn" class="candidate-btn">
+        ▶ Enter Case
+      </button>
+
+    </div>
+
+
+    <!-- Tap Resume (Intro 2) -->
+    <div id="tapContinue" class="tap-continue">
+      ▶ Accept Case
+    </div>
+
+
+    <!-- Investigation Message -->
+    <div id="finalMessage" class="final-message">
+
+      <h2>🕵️ Investigation Agent Message</h2>
+
+      <p>Dear agent,</p>
+
+      <p>You have been summoned to solve a case that even the finest minds could not crack.</p>
+      <p>Three doors stand before you.</p>
+      <p>Behind each one lies a truth… and a trap.</p>
+      <p>Only those who can think, connect, and deduce will escape.</p>
+      <p>The rest will be lost in the shadows forever.</p>
+
+      <p><strong>Proceed carefully, Investigator.</strong></p>
+      <p><strong>The case has begun.</strong></p>
+
+
+      <!-- Continue to Rules -->
+      <div id="finalContinue" class="tap-continue">
+        ▶ Begin Investigation
+      </div>
+
+    </div>
+    <!-- Proceed Screen -->
+    <div id="proceedScreen" class="proceed-screen">
+
+      <h2>🗝 Ready to Begin?</h2>
+
+      <p>Click below to register your team and start the mission.</p>
+
+      <button id="proceedBtn">▶ Proceed</button>
+
+    </div>
+
+    <!-- Team Registration -->
+    <div id="teamForm" class="team-form">
+
+      <h2>🕵️ Team Registration</h2>
+
+      <input type="text" id="teamName" placeholder="Team Name" required>
+
+      <input type="text" id="leaderName" placeholder="Team Leader" required>
+
+      <textarea id="members" placeholder="Team Members (comma separated)"></textarea>
+
+      <button id="startMissionBtn">▶ Start Mission</button>
+
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quizBox" class="quiz-box">
+
+      <h3 id="caseNumber">Case No. 1</h3>
+
+      <h2 id="questionText"></h2>
+
+      <p id="hintText"></p>
+
+      <div id="optionsBox" class="options-box"></div>
+
+      <button id="nextBtn" class="quiz-btn">Next Case</button>
+
+      <button id="solveBtn" class="quiz-btn" style="display:none;">
+        Solve Case
+      </button>
+    </div>
+    <!-- Result Panel -->
+    <div id="resultPanel" class="result-panel">
+
+      <!-- Left Box -->
+      <div class="result-box left-box">
+        <h2 id="caseStatus">CASE CLOSED</h2>
+
+        <p id="scoreText">You solved 0 out of 0</p>
+
+        <div id="resultButtons"></div>
+      </div>
+
+      <!-- Right Box -->
+      <div class="result-box right-box">
+        <h2>EVIDENCE COLLECTED</h2>
+
+        <div id="answerList"></div>
+      </div>
+
+    </div>
+
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
